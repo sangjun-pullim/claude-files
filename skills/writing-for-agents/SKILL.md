@@ -80,6 +80,7 @@ You win twice: fewer tokens, and a sharper hook for the agent to hang its thinki
 - Every rule is a condition the agent can check (❌ "write good tests" / ✅ "mock all external dependencies in tests").
 - Point at other files; never restate them — `see <file>` is the only permitted reference to another file's content. A pointer cannot go stale; a summary of another file rots silently. Constants likewise: define once, reference everywhere.
 - When the user says "don't repeat this mistake" or "add this to CLAUDE.md", first list which cases of it a hook, a permission rule, or a lint rule can decide; propose that check for those cases, and prose only for the rest. Propose the exact file, section, and lines, then wait for approval before writing.
+- A rule you add or change in behaviour ships with two scenarios — one prompt where it must fire, one near-miss where it must stay silent. Run each in a fresh session (`claude -p "<prompt>" --no-session-persistence`, from a scratch repo that stages the situation and holds a copy of any edited repo-level file) and report both outcomes; when either fails, propose a rewording (approval as in the bullet above) or drop the rule. When no scratch repo can stage the situation, report the rule as unevaluated.
 - Removing a rule: quote every removed line verbatim in the report, and run a `reviewer` agent on the result.
 
 ## Pruning
