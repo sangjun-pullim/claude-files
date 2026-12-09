@@ -76,3 +76,5 @@
 | `inject-fable-ownership.sh` | (차단 아님) 메인 세션 모델이 Fable 5.2일 때만 SessionStart·PostModelSwitch에서 코드베이스 소유 문장 한 줄을 컨텍스트에 추가. `/clear` 뒤에는 입력에 모델이 없어, 같은 Claude Code 프로세스에서 마지막으로 본 모델을 `$TMPDIR`의 상태 파일에서 읽음 |
 | `auto-format.sh` | (차단 아님) Write/Edit 후, 프로젝트에 prettier 설정이 있을 때만 ts·tsx·js·jsx·json·css·scss 파일을 설치된 prettier로 포맷 |
 | `settings.json` 인라인 명령 (12개 이벤트) | (차단 아님) Orca 앱이 넣은 훅. 레포 밖의 `~/.orca/agent-hooks/claude-hook.sh`가 있으면 이벤트 입력을 넘기고, 없으면 `{}`만 출력 |
+
+테스트: `node --test ~/.claude/hooks/*.test.mjs ~/.claude/skills/impl-plan/runtime/*.test.mjs`
