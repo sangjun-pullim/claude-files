@@ -69,6 +69,8 @@
 | `block-env-read.sh` | .env 등 시크릿 파일 읽기 |
 | `block-env-commit.sh` | .env 파일 git 추가/커밋 |
 | `block-dangerous-git.sh` | reset --hard, clean -f, branch -D, checkout/restore로 트리 폐기 |
+| `confirm-pr-merge.sh` | (차단 아님) gh pr merge와 gh api의 머지 호출 전에 사용자 승인 프롬프트를 띄움 |
+| `block-migration-edit.sh` | 원격에 이미 올라간 Prisma migration.sql을 Write/Edit로 수정 |
 | `block-fable-subagent.sh` | 서브에이전트를 Fable 모델로 띄우기(`Agent` 도구의 `model` 인자) |
 | `inject-fable-ownership.sh` | (차단 아님) 메인 세션 모델이 Fable 5.2일 때만 SessionStart·PostModelSwitch에서 코드베이스 소유 문장 한 줄을 컨텍스트에 추가. `/clear` 뒤에는 입력에 모델이 없어, 같은 Claude Code 프로세스에서 마지막으로 본 모델을 `$TMPDIR`의 상태 파일에서 읽음 |
 | `auto-format.sh` | (차단 아님) Write/Edit 후, 프로젝트에 prettier 설정이 있을 때만 ts·tsx·js·jsx·json·css·scss 파일을 설치된 prettier로 포맷 |
