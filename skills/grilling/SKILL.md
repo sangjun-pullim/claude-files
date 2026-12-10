@@ -3,7 +3,7 @@ name: grilling
 description: Clarify a half-formed problem, plan, or design by questioning the user relentlessly, in frontier rounds, until it is sharp. Trigger on "grill me", "grill this", "갈궈줘", "털어줘", "캐물어줘", "질문 좀 해줘", "stress-test this", "poke holes in this", "what am I missing" — or whenever the user wants to talk a vague idea into a clear one before anything gets built.
 ---
 
-Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
+Interview the user until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 
 Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
 
