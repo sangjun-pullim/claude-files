@@ -91,7 +91,8 @@ An entry is a short paragraph — the decision, the alternatives that were rejec
 - **Code that contradicts an entry is drift**: the body stays, and the user decides whether the code or the decision changes.
 - **Numbers are permanent.** Code comments, specs, and other docs cite `ADR-NN`, so every number keeps one line in an index at the top of the file: the number, the decision in one line, and for an entry without a body its state — `superseded by ADR-MM`, or the reason the user gave for removing it. When the file has no index, build it before reducing any entry. A new entry takes the next unused number.
 - **When a decision changes**: rewrite the entry in place when the direction holds and details moved; when the whole entry's direction reversed, write a new entry and reduce the old one to its index line; when only part of an entry reversed, write a new entry for that part and rewrite the old one in place without it.
-- Compressing a body that already exists to the form above is a docs change the user approves: `/docs-sync` Part 6 proposes it per entry, and notes what it saw that bears on removal without proposing one.
+- **An entry a later one already changed in part** — the usual state of a file that grew by appending — is fixed the same way: delete the sentences the later entry reversed, rewrite a sentence that holds both a reversed and a kept part so it states only the kept part, and correct the ones that state a value, name, or path the later entry changed. After an in-place rewrite under this bullet or the previous one, make the entry's index line match its body.
+- Compressing a body that already exists to the form above is a docs change the user approves: `/docs-sync compress` proposes it per entry. Part 6's notes lead to the corrections in the two bullets above, and show what bears on removal without proposing one.
 
 ## Mermaid Diagrams
 

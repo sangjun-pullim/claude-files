@@ -80,19 +80,19 @@ Report only; apply promotions and compaction after user approval.
 Audit `ADR.md` against the `second-brain` skill's `## ADR.md — What Stays` (that skill owns the criteria). `ADR.md` carries no stamp, so Part 3 skips it; this part is its check.
 
 1. **Index**: the file starts with an index holding one line per number. Missing index, or a number with a body and no index line → flag, and put building the index (one line per number) in Suggested Updates, to apply before any compression or removal.
-2. **Form**, per entry with a body — read from the entry alone:
-   - `OK` — the body holds nothing beyond that section's body form.
-   - `COMPRESS` — it holds more. Quote what would remain in the body's own sentences, and in one line name every alternative, number, and measurement the cut text holds, or say it holds none.
-3. **Notes**, per entry with a body — what the audit saw, for the user to decide from. An entry gets every note that applies, or none; a note changes neither the Form value nor the body, and this command proposes no body removal.
-   - `drift: <paths>` — code that contradicts the decision.
-   - `superseded?: ADR-MM` — a later entry, searched for in the whole file and not only this batch, says it replaces this number or reverses its decision; quote that sentence.
+2. **Notes**, per entry with a body — what the audit saw, for the user to decide from. An entry gets every note that applies, or none; writing a note changes nothing in the file, and this command proposes no body removal.
+   - `drift: <paths>` — code that contradicts a sentence of the body (a value, a name, a behavior); quote the sentence and give the code line.
+   - `superseded? (whole | part): ADR-MM` — a later entry, searched for in the whole file and not only this batch, says it replaces this number or reverses its decision — all of it, or a part. Quote that sentence, and for `part` also the sentences of this entry it reverses.
    - `path not found: <path>` — a path the body names is not in the tree. When git history shows it was renamed, write `moved: <old> → <new>` instead.
    - `enforceable: <check> in <file>` — a lint rule, type, or dependency rule that does not exist yet could reject a violation.
-4. **Citations**: for each entry with a `superseded?` or `path not found` note, count the places that cite its number (`grep -rE 'ADR-NN\b'` over the repo outside `docs/impl-spec/archive/`), so the user sees who would land on the index line if they remove the body.
+3. **Citations**: for each entry with a `superseded? (whole)` or `path not found` note, count the places that cite its number (`grep -rE 'ADR-NN\b'` over the repo outside `docs/impl-spec/archive/`), so the user sees who would land on the index line if they remove the body.
+4. **Form**, only when the arguments include `compress` — per entry with a body, read from the entry alone:
+   - `OK` — the body holds nothing beyond that section's body form.
+   - `COMPRESS` — it holds more. Quote what would remain in the body's own sentences, and in one line name every alternative, number, and measurement the cut text holds, or say it holds none.
 
-When the file has more than 30 entries with a body, audit one batch: the ADR numbers the command's arguments name, or else the 30 lowest-numbered bodies at or above the `from:NN` argument (without it, from the first number). Report which numbers were covered, and when bodies remain above the batch, end the section with the command for the next batch (`/docs-sync from:MM`). Hand the per-entry code search to an Explore agent.
+When the file has more than 30 entries with a body, audit one batch: the ADR numbers the command's arguments name, or else the 30 lowest-numbered bodies at or above the `from:NN` argument (without it, from the first number). Report which numbers were covered, and when bodies remain above the batch, end the section with the command for the next batch (`/docs-sync from:MM`, with `compress` when this run had it). Hand the per-entry code search to an Explore agent.
 
-Report only; apply compression after user approval, entry by entry as the user approves it. When the user names an entry to remove, reduce it to its index line with the state the skill defines, asking for the reason when the user gave none. An `enforceable` note is a follow-up item this command does not apply.
+Report only. After user approval, entry by entry as the user approves it: for a `moved` note, replace the old path with the new one; for a `superseded? (part)` note, correct the entry the way the skill's "An entry a later one already changed in part" bullet says; for a `drift` note, the user says which side changes — when the decision changes, follow the skill's "When a decision changes" bullet, asking for the new decision's reason when the user gave none, and when the code is wrong, leave the entry as it is and list the code fix as a follow-up item; apply compression when it was requested, to the body those corrections leave. When the user names an entry to remove, reduce it to its index line with the state the skill defines: `superseded by ADR-MM` for an entry with a `superseded? (whole)` note, otherwise the user's reason, asked for when they gave none. An `enforceable` note is a follow-up item this command does not apply.
 
 ## Output
 
@@ -136,9 +136,9 @@ Report only; apply compression after user approval, entry by entry as the user a
 ### ADR.md Entries (covered: ADR-NN…; next: `/docs-sync from:MM` or none)
 Index: OK / MISSING / no line for ADR-NN…
 
-| ADR | Form | What Remains | Notes | Cited From |
-|-----|------|--------------|-------|------------|
-| ... | OK / COMPRESS | ... | drift / superseded? / path not found / moved / enforceable, or — | N places or — |
+| ADR | Notes | Cited From | Form (with `compress`) | What Remains (with `compress`) |
+|-----|-------|------------|------------------------|--------------------------------|
+| ... | drift / superseded? (whole or part) / path not found / moved / enforceable, or — | N places or — | OK / COMPRESS | ... |
 
 ### Suggested Updates
 - (file path, section, and specific change needed)
