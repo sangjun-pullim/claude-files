@@ -32,7 +32,8 @@ and skipped patterns.
 ## Phase 1: Plan Creation
 
 **Verifying an existing plan** (the user points at a plan document — an active
-`docs/impl-spec/` file or any other): skip drafting and numbering — edit that file in place, and
+`docs/impl-spec/` file or any other): skip drafting and file numbering (step 3's `NNN`), and leave the requirements in its Context as
+they are (the reviewer numbers unnumbered ones) — edit that file in place, and
 add a `risk-surface` field if its status block predates it (an old `tier` field can stay).
 - `.md` plan: follow `${CLAUDE_SKILL_DIR}/references/markdown-format.md`, Change Map rule included;
   keep it Markdown.
@@ -133,6 +134,21 @@ review finding — ask with the reason (deferred, or does not hold: code evidenc
 and the row's "What happens" cell quoted. Record a yes in Context with the row's `#`, consumer
 `path:line`, reason, and quoted cell; on a no, add the step. A row with neither a step nor that record is not done.
 
+## Requirement Numbers
+
+Context opens with the requirements this plan must meet, numbered `R1`, `R2`, …. The reviewer
+traces each one to the plan lines that meet it (`agents/reviewer.md`, Requirement trace).
+
+- A requirement is a sentence that states what the change must do or how its result will be
+  judged. Its sources: the user's own messages, pasted text the user adopts as the requirement,
+  and the user's Phase 0 answers. Quote it verbatim.
+- A requirement the PRD section already states is a reference in place of a quote, located by
+  its first words: `R3: docs/PRD.md §Scope/<surface>, "사용자당 예약은…"`.
+- When a later user answer changes a requirement, replace its quote with that answer, quoted —
+  for a `<doc-ask>` pick, the question and the picked option. A PRD reference stays a reference:
+  propose the PRD update first (Phase 0). When the user drops a requirement, remove it.
+- A number keeps its requirement: a removed requirement leaves its number unused.
+
 ## Spec Sections
 
 This section owns the status block fields, what each section holds, and how each section maps
@@ -143,7 +159,7 @@ block syntax: `${CLAUDE_SKILL_DIR}/references/blocks.md`; the existing `.md` ske
 | Section | What it holds (either format) | `.md` | `.html` |
 |---|---|---|---|
 | Status block | `status: active \| done \| superseded-by: <NNN>`, `date: <YYYY-MM-DD>`, `risk-surface: <none \| auth \| payment \| permission \| db-schema \| public-api>`, the NOTE sentence | YAML frontmatter at the top of the file, NOTE quote below it | the same YAML lines plus a NOTE line inside an HTML comment before `<!doctype html>` |
-| Context | Problem and motivation, the current and new sentences of each rule restated per Phase 1 step 2, the user's answers to Open Questions, each Phase 1 step 2 decision not asked as a `<doc-ask>` with its reason and answer, and the Forward Trace rows the user let stay (`## Forward Trace Rows`); when a PRD exists, point at its section and never restate it | `## Context` | `aux="background"` |
+| Context | The requirements, numbered per `## Requirement Numbers`; problem and motivation, the current and new sentences of each rule restated per Phase 1 step 2, the user's answers to Open Questions, each Phase 1 step 2 decision not asked as a `<doc-ask>` with its reason and answer, and the Forward Trace rows the user let stay (`## Forward Trace Rows`); when a PRD exists, point at its section and never restate it | `## Context` | `aux="background"` |
 | Usage Sketch | Only when the change adds or changes a public interface (endpoint, exported function or type): the caller's code or a request/response example, as the caller will write it. The steps build toward this | `## Usage Sketch` | the figure of a level-1 tree node, `id="usage"` |
 | Affected Files | `path — one line on what changes` | `## Affected Files` | `aux="files"` |
 | Affected Dependents | Code that must keep working but is not changed: callers of every signature this touches, consumers of every export it renames, routes behind a middleware it alters, every doc sentence that restates a rule this changes (the scope-analyst's doc copies — one line per rule with every copy's path and the owner). One line each with a path | `## Affected Dependents` | `aux="dependents"` |

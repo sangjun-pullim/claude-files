@@ -72,7 +72,7 @@ sending   -ok->     sent      : 250
 sending   -fail->   failed    : error
 scheduled -cancel-> cancelled : Cancel
 failed    -cancel-> cancelled : Cancel
-+ failed  -retry->  sending   : retry ×3
++ failed  -retry->  sending   : up to 3 attempts
 </script>
   <div data-state="scheduled"><doc-mock …>…</doc-mock></div>     <!-- the screen while in that state -->
   <div data-state="failed"><doc-mock …>…</doc-mock></div>
@@ -158,7 +158,7 @@ export async function assertUnderLimit(userId: string) {
 ```html
 <doc-ask id="retry">
   <p>Should a failed send retry on its own?</p>
-  <label><input type="radio" name="retry" value="3" checked> Yes, 3 times, 5 minutes apart</label>
+  <label><input type="radio" name="retry" value="3" checked> Yes, up to 3 attempts, 5 minutes apart</label>
   <label><input type="radio" name="retry" value="no"> No <small>the user presses “Try again”</small></label>
 </doc-ask>
 <div data-if="retry=no"><doc-note tone="warn">Then claim 4 fires on the first failure.</doc-note></div>

@@ -96,7 +96,7 @@ sending   -stale->  unknown   : 10분 무응답
 scheduled -cancel-> cancelled : 취소
 failed    -cancel-> cancelled : 취소
 unknown   -cancel-> cancelled : 취소
-+ failed  -retry->  sending   : 재시도 ×3
++ failed  -retry->  sending   : 시도 3번까지
 </script>
     <div data-state="scheduled"><doc-mock frame="none" w="400"><template><div class="ui"><div class="row"><b>오늘 회의 정리</b><span class="t">월 8:00</span><small>dana@example.com</small><span></span><span class="acts">수정 · 지금 보내기 · 취소</span></div></div></template></doc-mock></div>
     <div data-state="failed"><doc-mock frame="none" w="400"><template><div class="ui"><div class="row"><b>오늘 회의 정리</b><span class="bad">보내지 못함</span><small>메일 서버가 거부했다.</small><span></span><span class="acts">다시 시도 · 취소</span></div></div></template></doc-mock></div>
@@ -124,7 +124,7 @@ wk -> mail : 보내기
     </doc-mock>
     <doc-ask id="retry">
       <p>실패한 발송을 저절로 다시 시도할까?</p>
-      <label><input type="radio" name="retry" value="3" checked> 예, 5분 간격으로 3번</label>
+      <label><input type="radio" name="retry" value="3" checked> 예, 5분 간격으로 모두 3번까지 시도</label>
       <label><input type="radio" name="retry" value="no"> 아니요 <small>사용자가 "다시 시도"를 누른다</small></label>
     </doc-ask>
   </doc-claim>
@@ -175,7 +175,12 @@ CREATE INDEX scheduled_due ON scheduled_messages (status, send_at);
 <!-- ═════ agent branches ═════ -->
 <doc-claim aux="background">
   <p>배경: 밤에 쓴 답장이 밤에 도착하지 않게 해 달라는 요청.</p>
-  <p>사용자 요청(원문): "작성 창에 나중에 보내기를 넣어 달라. 취소할 수 있어야 하고, 절대 일찍 나가면 안 된다." 고객지원 기록에도 밤에 답장을 쓰고 아침에 도착하길 바라는 사례가 반복된다.</p>
+  <p>사용자 요청(원문):</p>
+  <ul>
+    <li>R1: "작성 창에 나중에 보내기를 넣어 달라."</li>
+    <li>R2: "취소할 수 있어야 하고, 절대 일찍 나가면 안 된다."</li>
+  </ul>
+  <p>고객지원 기록에도 밤에 답장을 쓰고 아침에 도착하길 바라는 사례가 반복된다.</p>
   <p>지금 PostBox는 보내기를 누르면 바로 <code>sendMessage()</code>를 부른다. 보낼 시각을 저장할 곳이 없고, 정해진 시각에 메시지를 꺼내 보낼 프로세스도 없다.</p>
   <ul>
     <li>일찍 나가면 안 된다 — 발송은 <code>send_at</code>이 지난 행만 잡는다.</li>
@@ -255,9 +260,9 @@ export async function assertUnderLimit(userId: string) {
       <ul>
         <li><code>runScheduledSends()</code>를 1분마다 돌린다. 잡은 행마다 <code>sendMessage()</code>를 부르고 결과에 따라 <code>markSent</code>·<code>markFailed</code>.</li>
         <li>잡기는 <code>FOR UPDATE SKIP LOCKED</code>로 — 두 워커가 같은 행을 잡지 않는다.</li>
-        <li>잡을 때 <code>claimed_at</code>을 남긴다. <code>sending</code>에 10분 넘게 머문 행은 보냈는지 알 수 없으므로 <code>unknown</code>으로 바꾼다 — 어느 단계도 <code>unknown</code> 행을 다시 잡지 않는다.</li>
+        <li>잡을 때 <code>claimed_at</code>을 남기고 <code>attempts</code>를 1 올린다. <code>sending</code>에 10분 넘게 머문 행은 보냈는지 알 수 없으므로 <code>unknown</code>으로 바꾼다 — 어느 단계도 <code>unknown</code> 행을 다시 잡지 않는다.</li>
       </ul>
-<pre><code>UPDATE scheduled_messages SET status = 'sending', claimed_at = $1
+<pre><code>UPDATE scheduled_messages SET status = 'sending', claimed_at = $1, attempts = attempts + 1
 WHERE id IN (
   SELECT id FROM scheduled_messages
   WHERE status = 'scheduled' AND send_at &lt;= $1
@@ -270,7 +275,7 @@ RETURNING *;</code></pre>
       <h4>Step 5: 재시도</h4>
       <p><b>Files</b>: <code>server/src/scheduled/worker.ts</code>, <code>server/src/scheduled/store.ts</code></p>
       <ul>
-        <li>결정 <code>retry</code>가 <code>3</code>이면: <code>attempts &lt; 3</code>이고 마지막 시도에서 5분이 지난 <code>failed</code> 행을 Step 4와 같은 방식으로 다시 잡는다. <code>no</code>면 이 단계를 건너뛴다.</li>
+        <li>결정 <code>retry</code>가 <code>3</code>이면: <code>attempts &lt; 3</code>이고 마지막 시도(<code>claimed_at</code>)에서 5분이 지난 <code>failed</code> 행을 Step 4와 같은 방식으로 다시 잡는다. <code>no</code>면 이 단계를 건너뛴다.</li>
       </ul>
     </li>
     <li id="step-6">
@@ -296,6 +301,7 @@ RETURNING id;</code></pre>
     <li><code>should return no row when cancel lands after the claim</code></li>
     <li><code>should reject a sendAt without a UTC offset with 400</code></li>
     <li><code>should move a row left in sending over 10 minutes to unknown</code></li>
+    <li><code>should stop retrying a failed message after 3 attempts</code></li>
   </ul>
 </doc-claim>
 

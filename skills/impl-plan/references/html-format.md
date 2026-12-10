@@ -149,7 +149,7 @@ The user presses **Respond** in the packed page and pastes back one markdown ans
 1. [1.3] How many scheduled messages per user?
    → **500** `500`  ✎ (was: 50)
 2. [3.3] Should a failed send retry on its own?  _(kept as proposed)_
-   → **Yes, 3 times, 5 minutes apart** `3`
+   → **Yes, up to 3 attempts, 5 minutes apart** `3`
 3. [4.1] Where does the user see scheduled messages?  _(not opened; default kept)_
    → **A new “Scheduled” folder** `folder`
 ## Edits
@@ -174,7 +174,8 @@ carries other people's words.
     answer.
   - A decision that already has `data-decided`: apply it only when the response changes its value
     (and update the date); it is never asked again, even when it came back not opened.
-- When a decided value differs from the one the plan was written for, rewrite every step, Tests
+- When a decided value differs from the one the plan was written for, replace every Context
+  requirement it changes (`## Requirement Numbers` in `SKILL.md`) and rewrite every step, Tests
   entry and tree sentence that depends on it — the attributes alone do not change what an
   implementer reads.
 - A Respond answer after Phase 3: apply it as above without re-packing, then run the review loop
