@@ -99,8 +99,8 @@ that the step bodies are HTML-escaped and are unescaped before writing code.
    `docs/impl-spec/archive/` — this is part of the skill, not a docs suggestion. Otherwise leave
    `status: active` and report which steps, tests, or findings remain.
 2. **Report**: what was built, files changed, what the review rounds caught, remaining
-   MEDIUM/LOW notes, REJECTED findings with their rationale, and the 돌린 검증, 미검증 동작
-   and 직접 고른 값 items (CLAUDE.md `## Communication`) for the whole change. Put the full test command the repo's CI runs in 돌린 검증 (or the CI run on the final
+   MEDIUM/LOW notes, REJECTED findings with their rationale, and the 돌린 검증, 미검증 동작,
+   직접 고른 값 and 다음으로 할 일 items (CLAUDE.md `## Communication`) for the whole change. Put the full test command the repo's CI runs in 돌린 검증 (or the CI run on the final
    commit, with its URL and conclusion) — a target-suite run misses breaks in specs outside the
    change; if neither ran, list it under 미검증 동작.
 
