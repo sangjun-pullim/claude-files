@@ -80,7 +80,18 @@ Record a decision only when all three hold; if any is missing, skip it:
 
 What qualifies: architectural shape; integration patterns between modules; technology choices that carry lock-in (not every library — the ones that would take a quarter to swap); boundary and scope decisions (the explicit no-s are as valuable as the yes-s); deliberate deviations from the obvious path (these stop the next engineer from "fixing" something deliberate); constraints not visible in the code; rejected alternatives when the rejection is non-obvious.
 
-An entry can be a single paragraph — context, decision, why. The value is recording *that* a decision was made and *why*, not filling out sections.
+An entry is a short paragraph — the decision, the alternatives that were rejected, and why. The value is recording *that* a decision was made and *why*, not filling out sections.
+
+## ADR.md — What Stays
+
+`ADR.md` lists the decisions the current code rests on. It is a current-state doc, not a log: git keeps the history.
+
+- **Body**: an entry's body holds the decision, each rejected alternative a reader might still propose, and each reason with the fact or measurement it rests on. How the decision was reached (the discussion, rollout steps, attempts that are not one of those alternatives) belongs in the commit message or the spec.
+- **A body leaves by one rule**: a reversed decision (the "When a decision changes" bullet). Removing any other body is the user's call, entry by entry; no rule here decides it from the state of the code.
+- **Code that contradicts an entry is drift**: the body stays, and the user decides whether the code or the decision changes.
+- **Numbers are permanent.** Code comments, specs, and other docs cite `ADR-NN`, so every number keeps one line in an index at the top of the file: the number, the decision in one line, and for an entry without a body its state — `superseded by ADR-MM`, or the reason the user gave for removing it. When the file has no index, build it before reducing any entry. A new entry takes the next unused number.
+- **When a decision changes**: rewrite the entry in place when the direction holds and details moved; when the whole entry's direction reversed, write a new entry and reduce the old one to its index line; when only part of an entry reversed, write a new entry for that part and rewrite the old one in place without it.
+- Compressing a body that already exists to the form above is a docs change the user approves: `/docs-sync` Part 6 proposes it per entry, and notes what it saw that bears on removal without proposing one.
 
 ## Mermaid Diagrams
 

@@ -75,6 +75,25 @@ For entries already covered by an existing guard, propose compaction: compress t
 
 Report only; apply promotions and compaction after user approval.
 
+## Part 6: ADR.md Entry Audit
+
+Audit `ADR.md` against the `second-brain` skill's `## ADR.md — What Stays` (that skill owns the criteria). `ADR.md` carries no stamp, so Part 3 skips it; this part is its check.
+
+1. **Index**: the file starts with an index holding one line per number. Missing index, or a number with a body and no index line → flag, and put building the index (one line per number) in Suggested Updates, to apply before any compression or removal.
+2. **Form**, per entry with a body — read from the entry alone:
+   - `OK` — the body holds nothing beyond that section's body form.
+   - `COMPRESS` — it holds more. Quote what would remain in the body's own sentences, and in one line name every alternative, number, and measurement the cut text holds, or say it holds none.
+3. **Notes**, per entry with a body — what the audit saw, for the user to decide from. An entry gets every note that applies, or none; a note changes neither the Form value nor the body, and this command proposes no body removal.
+   - `drift: <paths>` — code that contradicts the decision.
+   - `superseded?: ADR-MM` — a later entry, searched for in the whole file and not only this batch, says it replaces this number or reverses its decision; quote that sentence.
+   - `path not found: <path>` — a path the body names is not in the tree. When git history shows it was renamed, write `moved: <old> → <new>` instead.
+   - `enforceable: <check> in <file>` — a lint rule, type, or dependency rule that does not exist yet could reject a violation.
+4. **Citations**: for each entry with a `superseded?` or `path not found` note, count the places that cite its number (`grep -rE 'ADR-NN\b'` over the repo outside `docs/impl-spec/archive/`), so the user sees who would land on the index line if they remove the body.
+
+When the file has more than 30 entries with a body, audit one batch: the ADR numbers the command's arguments name, or else the 30 lowest-numbered bodies at or above the `from:NN` argument (without it, from the first number). Report which numbers were covered, and when bodies remain above the batch, end the section with the command for the next batch (`/docs-sync from:MM`). Hand the per-entry code search to an Explore agent.
+
+Report only; apply compression after user approval, entry by entry as the user approves it. When the user names an entry to remove, reduce it to its index line with the state the skill defines, asking for the reason when the user gave none. An `enforceable` note is a follow-up item this command does not apply.
+
 ## Output
 
 ```
@@ -113,6 +132,13 @@ Report only; apply promotions and compaction after user approval.
 | Pattern (2+ entries) | Entries | Proposed Guard | Compaction |
 |----------------------|---------|----------------|------------|
 | ... | ... | test/lint/rule | ... |
+
+### ADR.md Entries (covered: ADR-NN…; next: `/docs-sync from:MM` or none)
+Index: OK / MISSING / no line for ADR-NN…
+
+| ADR | Form | What Remains | Notes | Cited From |
+|-----|------|--------------|-------|------------|
+| ... | OK / COMPRESS | ... | drift / superseded? / path not found / moved / enforceable, or — | N places or — |
 
 ### Suggested Updates
 - (file path, section, and specific change needed)
