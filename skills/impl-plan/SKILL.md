@@ -32,8 +32,8 @@ and skipped patterns.
 ## Phase 1: Plan Creation
 
 **Verifying an existing plan** (the user points at a plan document — an active
-`docs/impl-spec/` file or any other): skip drafting and file numbering (step 3's `NNN`), and leave the requirements in its Context as
-they are (the reviewer numbers unnumbered ones) — edit that file in place, and
+`docs/impl-spec/` file or any other): skip drafting and file numbering (step 3's `NNN`), and keep the requirement numbering its Context
+has (the reviewer numbers a Context that has none) — edit that file in place, and
 add a `risk-surface` field if its status block predates it (an old `tier` field can stay).
 - `.md` plan: follow `${CLAUDE_SKILL_DIR}/references/markdown-format.md`, Change Map rule included;
   keep it Markdown.
