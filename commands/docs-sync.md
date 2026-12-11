@@ -88,11 +88,12 @@ Audit `ADR.md` against the `second-brain` skill's `## ADR.md — What Stays` (th
 3. **Citations**: for each entry with a `superseded? (whole)` or `path not found` note, count the places that cite its number (`grep -rE 'ADR-NN\b'` over the repo outside `docs/impl-spec/archive/`), so the user sees who would land on the index line if they remove the body.
 4. **Form**, only when the arguments include `compress` — per entry with a body, read from the entry alone:
    - `OK` — the body holds nothing beyond that section's body form.
-   - `COMPRESS` — it holds more. Quote what would remain in the body's own sentences, and in one line name every alternative, number, and measurement the cut text holds, or say it holds none.
+   - `COMPRESS` — it holds more. Write what would remain — the body's own sentences, with a sentence that mixed kept and excluded content rewritten to its kept part and marked `(rewritten)` — and in one line name every alternative, number, and measurement the cut text holds, or say it holds none.
+   - `NO DECISION LEFT` — what would remain states no decision. Propose no compression for it.
 
 When the file has more than 30 entries with a body, audit one batch: the ADR numbers the command's arguments name, or else the 30 lowest-numbered bodies at or above the `from:NN` argument (without it, from the first number). Report which numbers were covered, and when bodies remain above the batch, end the section with the command for the next batch (`/docs-sync from:MM`, with `compress` when this run had it). Hand the per-entry code search to an Explore agent.
 
-Report only. After user approval, entry by entry as the user approves it: for a `moved` note, replace the old path with the new one; for a `superseded? (part)` note, correct the entry the way the skill's "An entry a later one already changed in part" bullet says; for a `drift` note, the user says which side changes — when the decision changes, follow the skill's "When a decision changes" bullet, asking for the new decision's reason when the user gave none, and when the code is wrong, leave the entry as it is and list the code fix as a follow-up item; apply compression when it was requested, to the body those corrections leave. When the user names an entry to remove, reduce it to its index line with the state the skill defines: `superseded by ADR-MM` for an entry with a `superseded? (whole)` note, otherwise the user's reason, asked for when they gave none. An `enforceable` note is a follow-up item this command does not apply.
+Report only. After user approval, entry by entry as the user approves it: for a `moved` note, replace the old path with the new one; for a `superseded? (part)` note, correct the entry the way the skill's "An entry a later one already changed in part" bullet says; for a `drift` note, the user says which side changes — when the decision changes, follow the skill's "When a decision changes" bullet, asking for the new decision's reason when the user gave none, and when the code is wrong, leave the entry as it is and list the code fix as a follow-up item; with `compress`, a `drift`, `moved`, or `path not found` note on text the entry's `COMPRESS` row cuts takes no separate decision — approving the row settles it, and when the user says that value was the decision, it goes into what remains; apply compression when it was requested, to the body those corrections leave. When the user names an entry to remove, reduce it to its index line with the state the skill defines: `superseded by ADR-MM` for an entry with a `superseded? (whole)` note, otherwise the user's reason, asked for when they gave none. An `enforceable` note is a follow-up item this command does not apply.
 
 ## Output
 
@@ -138,7 +139,7 @@ Index: OK / MISSING / no line for ADR-NN…
 
 | ADR | Notes | Cited From | Form (with `compress`) | What Remains (with `compress`) |
 |-----|-------|------------|------------------------|--------------------------------|
-| ... | drift / superseded? (whole or part) / path not found / moved / enforceable, or — | N places or — | OK / COMPRESS | ... |
+| ... | drift / superseded? (whole or part) / path not found / moved / enforceable, or — | N places or — | OK / COMPRESS / NO DECISION LEFT | ... |
 
 ### Suggested Updates
 - (file path, section, and specific change needed)

@@ -55,7 +55,7 @@ Guidelines for content:
 - Write concise bullet points over prose
 - Use Mermaid diagrams in `ARCHITECTURE.md` and `FRONTEND-ARCHITECTURE.md` to visualize module relationships, data flow, or component hierarchy
 - For `DB-SCHEMA.md`, include an ER diagram (Mermaid) for complex relations
-- For `ADR.md`, create the ADR template structure with any decisions you can infer (e.g., framework choices, DB choices visible in the codebase)
+- For `ADR.md`, write the file in the form the `second-brain` skill's `## ADR.md — What Stays` gives — the index first, then each body in its body form — holding only the decisions you can infer that meet that skill's `## ADR.md — When to Record`
 - For `BUG-FIXES.md`, create only the empty log structure — do not fabricate entries
 - Keep each file focused and scannable. Aim for completeness over length
 
