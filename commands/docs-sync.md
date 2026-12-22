@@ -2,7 +2,7 @@
 description: Check if project CLAUDE.md and docs/ are in sync with the actual codebase
 ---
 
-Audit the project's CLAUDE.md and docs/ files against the current codebase state. Do NOT modify files except after explicit user approval; the `verified-against` stamp bump is the only write that follows automatically from the user confirming the sync report (see Part 3).
+Audit the project's CLAUDE.md and docs/ files against the current codebase state. Do not modify files except after explicit user approval; the `verified-against` stamp bump is the only write that follows automatically from the user confirming the sync report (see Part 3).
 
 ## Part 1: CLAUDE.md Sync
 
@@ -11,7 +11,7 @@ Audit the project's CLAUDE.md and docs/ files against the current codebase state
 3. **Scripts & Commands**: Confirm documented npm scripts / CLI commands actually exist
 4. **New Modules**: Identify significant new files/directories not mentioned in docs
 5. **Removed Items**: Flag anything documented but no longer in the codebase
-6. **Environment Variables**: Check if documented env vars match `.env.example` (do NOT read `.env`)
+6. **Environment Variables**: Check if documented env vars match `.env.example` (do not read `.env`)
 
 ## Part 2: docs/ Structure
 
@@ -19,7 +19,7 @@ Audit the project's CLAUDE.md and docs/ files against the current codebase state
    - Report which standard files exist vs missing (PRD.md, ARCHITECTURE.md, DB-SCHEMA.md, API-SPEC.md, FRONTEND-ARCHITECTURE.md, BUSINESS-LOGIC.md, ADR.md, BUG-FIXES.md, GLOSSARY.md — flag PRD.md and GLOSSARY.md as missing only per the `second-brain` skill's required-when/creation criteria)
    - A legacy lowercase file (`decisions.md` for `ADR.md`, etc.) counts as EXISTS — report it as `EXISTS (legacy name)` and add a `git mv` rename to the uppercase name in Suggested Updates (apply only with user approval)
    - Check if CLAUDE.md has `## Documentation` section with lazy-load references to `docs/`
-   - If CLAUDE.md has inline content (Architecture/DB Schema/API sections longer than 20 lines), suggest extracting to `docs/`
+   - If CLAUDE.md has inline content (Architecture/DB Schema/API sections longer than 20 lines), suggest extracting each part to the `docs/` file the `second-brain` skill's file table assigns it to, and deleting only what the code or schema already shows
 
 ## Part 3: docs/ Content Sync
 
@@ -29,20 +29,22 @@ Before any deep comparison: skip the files the `second-brain` skill exempts from
 
 - Stamp present → run `git diff --name-only <commit>..HEAD -- <globs>`.
   - Empty diff → mark the doc **OK (stamp-verified)** and SKIP its deep comparison below.
-  - Non-empty diff → deep-compare ONLY against the changed files (the diff is the scope).
+  - Non-empty diff → deep-compare only against the changed files (the diff is the scope).
 - Stamp missing → full comparison as below, and suggest adding a stamp in the report.
 - After the user confirms a doc is in sync, bump its `verified-against` to current HEAD (the one allowed write).
 
 ### Full comparison
 
-For each docs/ file not cleared by its stamp, compare its content against the actual codebase. Use the Explore agent or parallel search agents for efficiency.
+For each docs/ file not cleared by its stamp, compare its content against the actual codebase. Hand a comparison that sweeps many files to an Explore agent; do the rest directly.
 
 8. **ARCHITECTURE.md** ↔ 실제 모듈 구조
    - 문서에 있는 모듈이 실제로 존재하는지, 새로 추가된 모듈이 누락되지 않았는지
    - 모듈 간 의존관계나 데이터 흐름 다이어그램이 현재 코드와 일치하는지
-9. **DB-SCHEMA.md** ↔ `prisma/schema.prisma`
-   - 문서의 모델/필드/관계가 실제 스키마와 일치하는지
-   - 새로 추가되거나 삭제된 모델, 변경된 필드 탐지
+9. **DB-SCHEMA.md** ↔ `prisma/schema.prisma`, 마이그레이션, 데이터 규칙을 강제하는 서비스 코드
+   - 문서에 적힌 모델/필드/관계가 실제 스키마와 일치하는지
+   - 문서에 적힌 제약이 그것을 강제하는 코드와 일치하는지. 그 파일이 스탬프의 `sources`에 없으면 추가를 제안
+   - 문서에 적힌 모델의 삭제, 필드 변경 탐지 (스키마에만 있는 모델은 드리프트가 아님)
+   - 스키마의 모델/필드를 그대로 나열하기만 하는 섹션(ER 다이어그램 제외)은 삭제를 제안하고, 사용자가 삭제 여부를 정한 뒤에 스탬프를 갱신
 10. **API-SPEC.md** ↔ 실제 controller/route 파일
     - 문서에 없는 새 엔드포인트, 삭제된 엔드포인트, 변경된 request/response 형식 탐지
 11. **FRONTEND-ARCHITECTURE.md** ↔ 실제 컴포넌트/라우팅 구조

@@ -66,7 +66,8 @@ definitions do.
 - A definition that outgrows one line (behavior rules, state transitions) belongs in
   `BUSINESS-LOGIC.md`; the glossary row keeps only a link. Never let the two files
   describe the same rule independently.
-- Hand-written layer: no freshness stamp, effectively append-only.
+- Hand-written layer: no freshness stamp. Add a row per new term; when a term's meaning
+  changes, rewrite its row.
 - Creation criterion: a term has confused the model or a teammate at least once.
   Projects with obvious vocabulary skip this file.
 
@@ -109,7 +110,7 @@ Keep diagrams focused — one concept per diagram. Update diagrams when the stru
 Docs split into two layers by maintenance cost:
 
 - **Hand-written layer** — why, invariants, rejected alternatives, business rules: things code cannot express. Maintained by hand; rarely invalidated.
-- **Derivable layer** — facts reproducible from code (schema, endpoints, field/column mappings, indexes). NEVER hand-maintain these. Either generate them from code, or attach a freshness stamp so staleness is machine-checkable.
+- **Derivable layer** — facts reproducible from code (schema, endpoints, field/column mappings, indexes). Never hand-maintain these. Either generate them from code, or attach a freshness stamp so staleness is machine-checkable.
 - **Keep the derivable layer thin.** Agentic code search regenerates structure cheaply; a derivable doc earns its place by curation (high-level map, integration points, modeling rationale), not enumeration. A section that merely restates what code or schema already shows is a deletion candidate — a stale doc grounds the model in the wrong direction, which is worse than no doc.
 
 Stamp convention (frontmatter at the top of the doc):
@@ -132,7 +133,7 @@ sources: prisma/**, src/payment/**
 **CLAUDE.md should be lightweight.** It serves as an index, not an encyclopedia.
 
 - CLAUDE.md contains: project overview, quick-start commands, key conventions, and `## Documentation` section with references to `docs/`
-- Detailed architecture, schemas, API specs live in `docs/` files
+- Detailed architecture, schema rationale, API specs live in `docs/` files
 - Read `docs/` files only when the current task requires that context
 - This keeps the context window lean and loads knowledge on-demand
 
@@ -143,7 +144,7 @@ Example `## Documentation` section in CLAUDE.md:
 
 Detailed docs live in `docs/`. Read as needed:
 - `docs/ARCHITECTURE.md` — System architecture and module relationships (sources: src/**)
-- `docs/DB-SCHEMA.md` — Database schema and relations (sources: prisma/**)
+- `docs/DB-SCHEMA.md` — Schema rationale, constraints, migration notes (sources: prisma/**)
 - `docs/API-SPEC.md` — API endpoints and contracts (sources: src/**/*.controller.ts)
 ```
 
@@ -154,7 +155,7 @@ when a change touches a doc's sources glob, that doc is an update candidate.
 
 A spec's status decides whether it is editable. **Active specs are working documents; archived specs are frozen history.** Neither is ever synced against code drift — a spec claims what we planned, never "how the code is now" — but that is a reason not to *maintain* them as current-state docs, not a reason to preserve superseded instructions inside an active one.
 
-- **Active (`status: active`, top level) — edit in place.** When the plan changes, rewrite the affected steps to say what you now intend. Do NOT append "update notes" alongside text you no longer mean. A spec carrying both the original and a correction is ambiguous to a machine, and it is read verbatim as an instruction set — it will sometimes get implemented as written. The original plan is not lost: these files are tracked, so `git log -p` is the record of what you planned at the time.
+- **Active (`status: active`, top level) — edit in place.** When the plan changes, rewrite the affected steps to say what you now intend. Do not append "update notes" alongside text you no longer mean. A spec carrying both the original and a correction is ambiguous to a machine, and it is read verbatim as an instruction set — it will sometimes get implemented as written. The original plan is not lost: these files are tracked, so `git log -p` is the record of what you planned at the time.
   - **Exception — steps already marked done (`[x]` or `class="done"`).** A marker asserts "implemented as written here", so editing that step's instructions makes it lie and corrupts the resume logic. Either unmark it so it gets redone, or leave it and add the change as a new step.
 - **Archived (`status: done` / `superseded-by`, or under `archive/`) — never edit.** This is the record of what we decided and why, at the time. Frozen means frozen.
 
@@ -168,7 +169,7 @@ Durable why belongs in `ADR.md` (promote a genuine change of direction there whe
 ## Documentation Maintenance
 
 - After completing a task that changes architecture, DB schema, API, or business logic, **suggest** updating the relevant `docs/` file
-- Do NOT auto-update docs without user approval
+- Do not auto-update docs without user approval
 - When suggesting, be specific: state which file and what section needs updating
 - Keep docs concise — bullet points and diagrams over prose
 - `BUG-FIXES.md` is append-only until promotion: when the same root-cause pattern appears 2+ times, promote it to a durable guard via `/docs-sync` Part 5 (that command owns the target list). Promoted entries are compressed to a one-line reference — promotion doubles as compaction.
@@ -176,6 +177,6 @@ Durable why belongs in `ADR.md` (promote a genuine change of direction there whe
 ## Coexistence with Existing Files
 
 - Standard files coexist with project-specific docs (e.g., `docs/deployment.md`, `docs/troubleshooting.md`)
-- Never delete or rename existing documentation files (exception: moving closed impl-specs into `docs/impl-spec/archive/` per the lifecycle above)
+- Never delete or rename existing documentation files (exceptions: moving closed impl-specs into `docs/impl-spec/archive/` per the lifecycle above, and the legacy-to-uppercase rename `/docs-sync` proposes, once the user approves it)
 - If an existing file covers the same topic as a standard file (e.g., `docs/architecture-proposal.md`), note it and let the user decide whether to merge
 - Decisions that meet the recording criteria in `## ADR.md — When to Record` are proposed for `ADR.md`, citing evidence outside the repo by file name and date in the entry's reason. Review history, Q&A logs, and decision-record files (`docs/reviews/` and the like) are conversation history, not docs — create none, even when a plan step lists one
