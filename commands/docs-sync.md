@@ -42,7 +42,7 @@ For each docs/ file not cleared by its stamp, compare its content against the ac
    - 모듈 간 의존관계나 데이터 흐름 다이어그램이 현재 코드와 일치하는지
 9. **DB-SCHEMA.md** ↔ `prisma/schema.prisma`, 마이그레이션, 데이터 규칙을 강제하는 서비스 코드
    - 문서에 적힌 모델/필드/관계가 실제 스키마와 일치하는지
-   - 문서에 적힌 제약이 그것을 강제하는 코드와 일치하는지. 그 파일이 스탬프의 `sources`에 없으면 추가를 제안
+   - 문서에 적힌 제약이 그것을 강제하는 코드와 일치하는지. 그 파일이 스탬프의 `sources`에 없으면 스탬프와 CLAUDE.md의 `(sources: …)` 표기 양쪽에 추가를 제안
    - 문서에 적힌 모델의 삭제, 필드 변경 탐지 (스키마에만 있는 모델은 드리프트가 아님)
    - 스키마의 모델/필드를 그대로 나열하기만 하는 섹션(ER 다이어그램 제외)은 삭제를 제안하고, 사용자가 삭제 여부를 정한 뒤에 스탬프를 갱신
 10. **API-SPEC.md** ↔ 실제 controller/route 파일
