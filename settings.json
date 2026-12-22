@@ -15,9 +15,7 @@
       "Bash(git log *)",
       "Bash(git add *)",
       "Bash(git commit *)",
-      "Bash(git branch *)",
-      "Bash(git checkout *)",
-      "Bash(git stash *)"
+      "Bash(git branch *)"
     ],
     "deny": [
       "Bash(rm -rf *)",
@@ -27,6 +25,11 @@
       "Bash(rm --recursive *)",
       "Bash(curl *)",
       "Bash(wget *)",
+      "Bash(git checkout -- *)",
+      "Bash(git stash drop *)",
+      "Bash(git stash clear *)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
       "Read(.env)",
       "Read(.env.local)",
       "Read(.env.*.local)",
