@@ -69,7 +69,7 @@
 | `block-env-read.sh` | .env 등 시크릿 파일 읽기 |
 | `block-env-commit.sh` | .env 파일 git 추가/커밋 |
 | `block-dangerous-git.sh` | reset --hard, clean -f, branch -D, checkout/restore로 트리 폐기 |
-| `confirm-pr-merge.sh` | (차단 아님) gh pr merge와 gh api의 머지 호출 전에 사용자 승인 프롬프트를 띄움 |
+| `confirm-pr-merge.sh` | (차단 아님) gh pr merge, gh api의 머지 호출, 기본 브랜치(main·master)로의 git push 전에 사용자 승인 프롬프트를 띄움. 작업 브랜치 이름을 적은 push는 그대로 통과하고, 목적지를 적지 않은 push는 기본 브랜치에서 실행될 수 있으면 띄움 |
 | `block-migration-edit.sh` | 원격에 이미 올라간 Prisma migration.sql을 Write/Edit로 수정 |
 | `block-prod-db-direct.sh` | 운영 DB 터널(15432)에 `~/bin/prod-db-ro`를 거치지 않고 접속하는 Bash 명령, 그 스크립트와 이 훅을 Bash로 수정·삭제 |
 | `block-fable-subagent.sh` | 서브에이전트를 Fable 모델로 띄우기(`Agent` 도구의 `model` 인자) |
